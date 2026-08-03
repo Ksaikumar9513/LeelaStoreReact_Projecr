@@ -1,0 +1,234 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.product-card {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-card, #111111);
+  border: 1px solid var(--border-light, #222);
+  border-radius: 18px;
+  padding: 16px;
+  color: var(--text-primary, white);
+  position: relative;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px var(--shadow-card, rgba(0, 0, 0, 0.4));
+  border-color: var(--accent, #0d6efd);
+}
+
+/* Discount Badge */
+.discount-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: linear-gradient(135deg, var(--accent, #0d6efd), #0077ff);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 2;
+}
+
+/* Image Container */
+.image-container {
+  width: 100%;
+  height: 180px;
+  background: #ffffff; /* Plain white background for isolated product cutouts */
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 25px;
+  padding: 12px;
+  transition: all 0.3s ease;
+}
+
+.product-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.08);
+}
+
+/* Product Name Truncation */
+.product-name {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 14px 0 10px;
+  line-height: 1.4;
+  height: 42px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--text-primary);
+  transition: color 0.2s;
+}
+
+.product-name:hover {
+  color: var(--accent);
+}
+
+/* Rating Row */
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.stars {
+  color: #ffc107;
+  font-size: 14px;
+}
+
+.rating {
+  color: var(--text-secondary, #d5d5d5);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bestseller {
+  background: var(--bestseller-bg, #0b4f27);
+  color: var(--bestseller-color, #22ff77);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  margin-left: auto;
+  letter-spacing: 0.5px;
+}
+
+/* Price Row */
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+  margin-top: auto; /* Pins price and button to bottom */
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.original-price {
+  color: var(--price-original, gray);
+  text-decoration: line-through;
+  font-size: 14px;
+}
+
+/* Action Container */
+.card-action-container {
+  width: 100%;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent, #0d6efd), #0077ff);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(13,110,253,0.35);
+}
+
+.add-btn:active {
+  transform: scale(0.97);
+}
+
+/* Quantity Row */
+.cart-quantity-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: var(--qty-btn-bg, #1a1d28);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.qty-card-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, white);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.qty-card-btn:hover {
+  background: var(--accent, #0d6efd);
+  color: white;
+}
+
+.qty-card-btn.minus:hover {
+  background: #ff4757;
+}
+
+.qty-card-value {
+  flex: 1;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--accent, #0d6efd);
+}
+
+/* Wishlist Heart Button */
+.Wishlisted {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(245, 247, 251, 0.9);
+  color: #333;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+.Wishlisted:hover {
+  transform: scale(1.1);
+  background: #ffe6e6;
+}
+
+.Wishlisted.active {
+  background: #ff4757;
+  color: white;
+  transform: scale(1.1);
+}
