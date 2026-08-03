@@ -9,7 +9,7 @@ function App() {
   const [productList, setProductList] = useState(initialProducts);
   const [isLoadingApi, setIsLoadingApi] = useState(false);
 
-  // Cart & Wishlist State
+  // Cart State
   const [cartitem, setcartitem] = useState(() => {
     const cartData = localStorage.getItem("cartItem");
     return cartData ? JSON.parse(cartData) : [];
@@ -19,6 +19,7 @@ function App() {
     localStorage.setItem("cartItem", JSON.stringify(cartitem));
   }, [cartitem]);
 
+  // Wishlist State
   const [wishlist, setwishlist] = useState(() => {
     const wishlistData = localStorage.getItem("wishlist");
     return wishlistData ? JSON.parse(wishlistData) : [];
